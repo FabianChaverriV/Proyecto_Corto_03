@@ -1,0 +1,108 @@
+<mxfile host="65bd71144e">
+    <diagram name="Instruction Decode" id="0">
+        <mxGraphModel dx="485" dy="195" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=15;" value="ETAPA ID — Instruction Decode" vertex="1">
+                    <mxGeometry height="55" width="550" x="450" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="if" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#64748b;fontSize=15;" value="IF/ID&lt;br&gt;instruction, PC, PC+4,&lt;br&gt;predicted next PC, valid" vertex="1">
+                    <mxGeometry height="130" width="220" x="30" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="dec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#64748b;fontSize=15;" value="Instruction Decoder&lt;br&gt;opcode, funct3, funct7&lt;br&gt;rs1, rs2, rd" vertex="1">
+                    <mxGeometry height="110" width="220" x="330" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="ctrl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#64748b;fontSize=15;" value="Control Unit&lt;br&gt;control, uses_rs1, uses_rs2&lt;br&gt;legal instruction" vertex="1">
+                    <mxGeometry height="120" width="240" x="660" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="rf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#64748b;fontSize=15;" value="Register File&lt;br&gt;32 × 32 bits&lt;br&gt;2 read ports / 1 write port&lt;br&gt;x0 = 0" vertex="1">
+                    <mxGeometry height="130" width="220" x="330" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="imm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#64748b;fontSize=15;" value="Immediate Generator&lt;br&gt;I / S / B / U / J" vertex="1">
+                    <mxGeometry height="85" width="220" x="330" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="wb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#64748b;fontSize=15;" value="WB stage&lt;br&gt;valid, RegWrite, rd, result" vertex="1">
+                    <mxGeometry height="90" width="220" x="30" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="bp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#64748b;fontSize=15;" value="WB → ID Bypass&lt;br&gt;compare rs1 / rs2 with rd&lt;br&gt;select newest operands" vertex="1">
+                    <mxGeometry height="130" width="240" x="660" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="haz" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#64748b;fontSize=15;" value="Hazard Detection Unit&lt;br&gt;external to ID" vertex="1">
+                    <mxGeometry height="90" width="240" x="660" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#64748b;fontSize=15;" value="ID/EX Register&lt;br&gt;PC, PC+4, prediction&lt;br&gt;rs1, rs2, rd, operands&lt;br&gt;immediate, control, valid&lt;br&gt;reset / flush / bubble" vertex="1">
+                    <mxGeometry height="200" width="280" x="1110" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="ex" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#64748b;fontSize=15;" value="EX stage" vertex="1">
+                    <mxGeometry height="65" width="280" x="1110" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="if" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="dec" value="instruction">
+                    <mxGeometry relative="1" x="0.1343" y="-125" as="geometry">
+                        <mxPoint x="-75" y="115" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="440" y="360"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="if" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="imm" value="instruction">
+                    <mxGeometry relative="1" x="0.5263" y="-80" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="440" y="360"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" value="PC / prediction / valid">
+                    <mxGeometry relative="1" x="-0.1771" y="-35" as="geometry">
+                        <mxPoint as="offset"/>
+                        <mxPoint x="270" y="357.5" as="sourcePoint"/>
+                        <mxPoint x="1130" y="372.5" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="ctrl" value="opcode / funct">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="rf" value="rs1 / rs2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="bp" value="rs1 / rs2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="out" value="rs1 / rs2 / rd">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="out" value="control / legal">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="haz" value="source usage / valid">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="haz" value="rs1 / rs2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="rf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="bp" value="read data 1 / 2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="wb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="rf" value="write port">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="wb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="bp" value="WB result / rd / enable">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e13" edge="1" parent="1" source="bp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="out" value="operands 1 / 2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14" edge="1" parent="1" source="imm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="out" value="immediate [31:0]">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e15" edge="1" parent="1" source="haz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#279b84;fontSize=12;labelBackgroundColor=#ffffff;" target="out" value="flush / bubble">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e16" edge="1" parent="1" source="out" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="ex" value="pipeline data / control">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

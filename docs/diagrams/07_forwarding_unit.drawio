@@ -1,0 +1,96 @@
+<mxfile host="65bd71144e">
+    <diagram name="Forwarding Unit" id="forward">
+        <mxGraphModel dx="403" dy="162" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="FORWARDING UNIT — RV32I Pipeline" vertex="1">
+                    <mxGeometry height="50" width="560" x="300" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="id" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="ID/EX: rs1, rs2, uses_rs1, uses_rs2, valid" vertex="1">
+                    <mxGeometry height="90" width="260" x="30" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="ex" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="EX/MEM: rd, valid, RegWrite, MemRead" vertex="1">
+                    <mxGeometry height="90" width="260" x="30" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="wb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="MEM/WB: rd, valid, RegWrite" vertex="1">
+                    <mxGeometry height="90" width="260" x="30" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="cmpa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="Comparación rs1 con rd&lt;br&gt;EX/MEM y MEM/WB" vertex="1">
+                    <mxGeometry height="90" width="250" x="370" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cmpb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="Comparación rs2 con rd&lt;br&gt;EX/MEM y MEM/WB" vertex="1">
+                    <mxGeometry height="90" width="250" x="370" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="val" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Validación de productores&lt;br&gt;valid &amp;amp; RegWrite &amp;amp; rd ≠ 0&lt;br&gt;EX/MEM load: dato no disponible" vertex="1">
+                    <mxGeometry height="100" width="250" x="370" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="pa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Prioridad A&lt;br&gt;EX/MEM antes de MEM/WB" vertex="1">
+                    <mxGeometry height="90" width="230" x="700" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="pb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Prioridad B&lt;br&gt;EX/MEM antes de MEM/WB" vertex="1">
+                    <mxGeometry height="90" width="230" x="700" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="MUX A en EX&lt;br&gt;ForwardA [1:0]" vertex="1">
+                    <mxGeometry height="90" width="210" x="1010" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="MUX B en EX&lt;br&gt;ForwardB [1:0]" vertex="1">
+                    <mxGeometry height="90" width="210" x="1010" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="00: ID/EX (operando original)&lt;br&gt;10: EX/MEM (resultado disponible)&lt;br&gt;01: MEM/WB (resultado final)&lt;br&gt;11: reservado&lt;br&gt;Si EX/MEM coincide pero es load, no usar un valor antiguo de MEM/WB; el hazard unit debe impedir ese caso." vertex="1">
+                    <mxGeometry height="140" width="520" x="700" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="cmpa" value="rs1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="cmpb" value="rs2">
+                    <mxGeometry relative="1" x="-0.0968" y="-55" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="ex" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="cmpa" value="rd">
+                    <mxGeometry relative="1" x="-0.0323" y="-65" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="ex" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="cmpb" value="rd">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="wb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="cmpa" value="rd">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="wb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="cmpb" value="rd">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" value="control">
+                    <mxGeometry relative="1" x="-0.2258" y="-65" as="geometry">
+                        <mxPoint as="offset"/>
+                        <mxPoint x="280.0000000000001" y="315" as="sourcePoint"/>
+                        <mxPoint x="485" y="420" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="wb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="val" value="control">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="cmpa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="pa" value="matches A">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="cmpb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="pb" value="matches B">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="pa" value="elegibilidad">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="pb" value="elegibilidad">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="pa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="ma" value="ForwardA">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e13" edge="1" parent="1" source="pb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=12;" target="mb" value="ForwardB">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
