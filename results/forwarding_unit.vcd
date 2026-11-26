@@ -1,0 +1,336 @@
+$date
+	Thu Nov 26 17:55:28 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_forwarding_unit $end
+$var wire 2 ! o_forward_b [1:0] $end
+$var wire 2 " o_forward_a [1:0] $end
+$var reg 1 # i_ex_mem_read $end
+$var reg 5 $ i_ex_rd [4:0] $end
+$var reg 1 % i_ex_reg_write $end
+$var reg 1 & i_ex_valid $end
+$var reg 5 ' i_rs1 [4:0] $end
+$var reg 5 ( i_rs2 [4:0] $end
+$var reg 1 ) i_uses_rs1 $end
+$var reg 1 * i_uses_rs2 $end
+$var reg 1 + i_valid $end
+$var reg 5 , i_wb_rd [4:0] $end
+$var reg 1 - i_wb_reg_write $end
+$var reg 1 . i_wb_valid $end
+$var integer 32 / tests [31:0] $end
+$scope module dut $end
+$var wire 1 # i_ex_mem_read $end
+$var wire 5 0 i_ex_rd [4:0] $end
+$var wire 1 % i_ex_reg_write $end
+$var wire 1 & i_ex_valid $end
+$var wire 5 1 i_rs1 [4:0] $end
+$var wire 5 2 i_rs2 [4:0] $end
+$var wire 1 ) i_uses_rs1 $end
+$var wire 1 * i_uses_rs2 $end
+$var wire 1 + i_valid $end
+$var wire 5 3 i_wb_rd [4:0] $end
+$var wire 1 - i_wb_reg_write $end
+$var wire 1 . i_wb_valid $end
+$var reg 2 4 o_forward_a [1:0] $end
+$var reg 2 5 o_forward_b [1:0] $end
+$upscope $end
+$scope task check $end
+$var reg 2 6 expected_a [1:0] $end
+$var reg 2 7 expected_b [1:0] $end
+$upscope $end
+$scope task defaults $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 7
+b0 6
+b0 5
+b0 4
+b100 3
+b10 2
+b1 1
+b11 0
+b0 /
+1.
+1-
+b100 ,
+1+
+1*
+1)
+b10 (
+b1 '
+1&
+1%
+b11 $
+0#
+b0 "
+b0 !
+$end
+#10000
+b10 "
+b10 4
+b10 6
+b1 $
+b1 0
+b1 /
+#20000
+b10 !
+b10 5
+b0 "
+b0 4
+b10 7
+b0 6
+b10 $
+b10 0
+b10 /
+#30000
+b1 "
+b1 4
+b0 !
+b0 5
+b0 7
+b1 6
+b1 ,
+b1 3
+b11 $
+b11 0
+b11 /
+#40000
+b1 !
+b1 5
+b0 "
+b0 4
+b1 7
+b0 6
+b10 ,
+b10 3
+b100 /
+#50000
+b10 "
+b10 4
+b1 !
+b1 5
+b10 6
+b1 $
+b1 0
+b10 ,
+b10 3
+b101 /
+#60000
+b10 !
+b10 5
+b1 "
+b1 4
+b10 7
+b1 6
+b1 ,
+b1 3
+b10 $
+b10 0
+b110 /
+#70000
+b10 !
+b10 5
+b10 "
+b10 4
+b10 6
+b1 (
+b1 2
+b100 ,
+b100 3
+b1 $
+b1 0
+b111 /
+#80000
+b1 !
+b1 5
+b1 "
+b1 4
+b1 7
+b1 6
+b1 ,
+b1 3
+b11 $
+b11 0
+b1 (
+b1 2
+b1000 /
+#90000
+b0 !
+b0 5
+b10 "
+b10 4
+b0 7
+b10 6
+b1 $
+b1 0
+b1 ,
+b1 3
+b10 (
+b10 2
+b1001 /
+#100000
+b10 !
+b10 5
+b0 "
+b0 4
+b10 7
+b0 6
+b10 ,
+b10 3
+b10 $
+b10 0
+b1010 /
+#110000
+b0 !
+b0 5
+b0 7
+0&
+b100 ,
+b100 3
+b1 $
+b1 0
+b1011 /
+#120000
+0.
+b10 ,
+b10 3
+1&
+b11 $
+b11 0
+b1100 /
+#130000
+0%
+b1 $
+b1 0
+1.
+b100 ,
+b100 3
+b1101 /
+#140000
+0-
+b10 ,
+b10 3
+1%
+b11 $
+b11 0
+b1110 /
+#150000
+b0 $
+b0 0
+b0 (
+b0 2
+b0 '
+b0 1
+1-
+b0 ,
+b0 3
+b1111 /
+#160000
+0)
+b100 ,
+b100 3
+b1 $
+b1 0
+b10 (
+b10 2
+b1 '
+b1 1
+b10000 /
+#170000
+0*
+b10 ,
+b10 3
+1)
+b11 $
+b11 0
+b10001 /
+#180000
+b1 $
+b1 0
+0+
+1*
+b10 ,
+b10 3
+b10010 /
+#190000
+1#
+1+
+b100 ,
+b100 3
+b1 $
+b1 0
+b10011 /
+#200000
+b1 ,
+b1 3
+1#
+b1 $
+b1 0
+b10100 /
+#210000
+1#
+b10 ,
+b10 3
+b10 $
+b10 0
+b10101 /
+#220000
+b1 "
+b1 4
+b1 6
+0&
+0#
+b1 ,
+b1 3
+b1 $
+b1 0
+b10110 /
+#230000
+b1 !
+b1 5
+b0 "
+b0 4
+b1 7
+b0 6
+0%
+1&
+b10 ,
+b10 3
+b10 $
+b10 0
+b10111 /
+#240000
+b1 !
+b1 5
+1#
+1%
+b10 ,
+b10 3
+b1 $
+b1 0
+b11000 /
+#250000
+b0 !
+b0 5
+b0 7
+b1 (
+b1 2
+1#
+b1 ,
+b1 3
+b1 $
+b1 0
+b11001 /
+#260000
+b11010 /
