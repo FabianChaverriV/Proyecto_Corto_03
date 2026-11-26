@@ -1,0 +1,111 @@
+$date
+	Thu Nov 26 17:27:36 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_register $end
+$var wire 32 ! o_q [31:0] $end
+$var parameter 32 " WIDTH $end
+$var reg 1 # i_clear $end
+$var reg 1 $ i_clk $end
+$var reg 32 % i_d [31:0] $end
+$var reg 1 & i_en $end
+$var reg 1 ' i_rst_n $end
+$scope module dut $end
+$var wire 1 # i_clear $end
+$var wire 1 $ i_clk $end
+$var wire 32 ( i_d [31:0] $end
+$var wire 1 & i_en $end
+$var wire 1 ' i_rst_n $end
+$var parameter 32 ) WIDTH $end
+$var reg 32 * o_q [31:0] $end
+$upscope $end
+$scope task check $end
+$var reg 32 + expected [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 )
+b100000 "
+$end
+#0
+$dumpvars
+bx +
+bx *
+b0 (
+1'
+0&
+b0 %
+0$
+0#
+bx !
+$end
+#2000
+b0 !
+b0 *
+0'
+#3000
+b0 +
+#5000
+1$
+#10000
+b10010001101000101011001111000 %
+b10010001101000101011001111000 (
+1&
+1'
+0$
+#15000
+b10010001101000101011001111000 !
+b10010001101000101011001111000 *
+1$
+#16000
+b10010001101000101011001111000 +
+#20000
+b10101011110011011110111100010010 %
+b10101011110011011110111100010010 (
+0&
+0$
+#25000
+1$
+#30000
+1&
+0$
+#35000
+b10101011110011011110111100010010 !
+b10101011110011011110111100010010 *
+1$
+#36000
+b10101011110011011110111100010010 +
+#40000
+b11111111111111111111111111111111 %
+b11111111111111111111111111111111 (
+1#
+0$
+#45000
+b0 !
+b0 *
+1$
+#46000
+b0 +
+#50000
+0#
+0$
+#55000
+b11111111111111111111111111111111 !
+b11111111111111111111111111111111 *
+1$
+#56000
+b11111111111111111111111111111111 +
+#57000
+b0 !
+b0 *
+0'
+1#
+#58000
+b0 +
