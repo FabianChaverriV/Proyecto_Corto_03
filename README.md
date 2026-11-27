@@ -228,8 +228,8 @@ Estudiantes:
 
 - [Fabián Chaverri Vargas]
 - [Adonay Palencia Molina]
-- [Kevin Bogantes]
-    
+- [Kevin Bogantes Durán]
+
 Tecnológico de Costa Rica.
 
 II Semestre, 2026.
