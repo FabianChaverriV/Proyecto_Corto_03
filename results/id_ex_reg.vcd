@@ -1,5 +1,5 @@
 $date
-	Thu Nov 26 18:02:12 2026
+	Thu Nov 26 19:23:21 2026
 $end
 $version
 	Icarus Verilog
@@ -71,7 +71,7 @@ $var reg 1 W o_uses_rs1 $end
 $var reg 1 X o_uses_rs2 $end
 $var reg 1 Y o_valid $end
 $upscope $end
-$scope begin $ivl_for_loop0 $end
+$scope begin $ivl_for_loop2 $end
 $var integer 32 Z i [31:0] $end
 $upscope $end
 $scope task check $end
